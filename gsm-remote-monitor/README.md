@@ -2,7 +2,7 @@
 
 Firmware for a battery-friendly remote monitoring node. A host device or sensor board streams data frames over a UART; this firmware **timestamps them with an RTC, sends them as SMS alerts, and forwards them to a server over HTTPS** using a Quectel-style cellular modem. Authorised phone numbers are stored in external EEPROM and can be updated by SMS. The firmware supervises the modem and recovers automatically from SIM, module and network failures.
 
-> **Status:** working prototype. See [`docs/CODE_REVIEW.md`](docs/CODE_REVIEW.md) for known limitations and the improvement roadmap.
+> **Status:** working prototype. 
 
 ---
 
@@ -40,20 +40,7 @@ Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 | [GSM_RECOVERY.md](docs/GSM_RECOVERY.md) | Status flags, retry and power-cycle logic, LED fault codes |
 | [DATA_FLOW.md](docs/DATA_FLOW.md) | UART data to SMS pipeline, message format, HTTPS forwarding, SMS-based configuration |
 | [HARDWARE.md](docs/HARDWARE.md) | Peripherals, pin usage, bill of materials |
-| [CODE_REVIEW.md](docs/CODE_REVIEW.md) | Issues, risks and roadmap |
-| [PUBLISHING_CHECKLIST.md](docs/PUBLISHING_CHECKLIST.md) | Final checks before the repo goes public |
 
-## Repository layout
-
-```
-.
-├── Core/
-│   ├── Inc/            # main.h, custom_lib.h, RTC.h, GSM_Module.h, ...
-│   └── Src/            # main.c, custom_lib.c, RTC.c, GSM_Module.c, ...
-├── docs/
-├── images/             # photos, block diagram, demo screenshots
-└── .github/workflows/  # static analysis CI
-```
 
 ## Build
 
@@ -63,24 +50,6 @@ Details in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 Target: STM32G0-series MCU (64 MHz from HSI + PLL). *(Add the exact part number.)*
 
-## Configuration
-
-Keep private values out of the repository. Put them in a header such as `config_private.h` that is listed in `.gitignore`, with a `config_private.example.h` committed instead:
-
-- APN and server URL
-- Default phone numbers and device ID
-- Any authentication token
-
-## Fill in before publishing
-
-| Item | Where |
-|---|---|
-| Exact MCU part number | README |
-| Modem model and firmware version | README, `docs/HARDWARE.md` |
-| TIM14 period (the unit of `HTTP_FWD_INTERVAL`) | `docs/ARCHITECTURE.md` |
-| Format of the three UART2 frame types | `docs/DATA_FLOW.md` |
-| Photos, demo video, sample SMS and server screenshot | `images/` |
-| Measured current, SMS latency, recovery time | README results table |
 
 ## Results
 
@@ -92,6 +61,4 @@ Keep private values out of the repository. Put them in a header such as `config_
 | Recovery time after module hang | _TBD_ |
 | Average current | _TBD_ |
 
-## License
 
-*Add a `LICENSE` file (MIT or Apache-2.0 are common choices). ST HAL and CubeMX files keep their own headers.*
