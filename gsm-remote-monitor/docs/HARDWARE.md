@@ -34,4 +34,3 @@
 
 ## Schematic and photos
 
-Add the schematic, PCB photos and wiring diagram under `images/` and link them here.
