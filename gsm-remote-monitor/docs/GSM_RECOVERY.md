@@ -58,7 +58,3 @@ flowchart TD
 | SIM / HTTP fault | PB4 | 3 blinks: SIM not ready; briefly high while aborting a failed HTTP session |
 
 *(Pin assignments are taken from `main.c`. Verify them against the schematic.)*
-
-## Known gaps
-
-See [CODE_REVIEW.md](CODE_REVIEW.md): the retry and reset counters are shared between phases, the "give up" branch has no further recovery, and the busy LED can stay on after the network check.
